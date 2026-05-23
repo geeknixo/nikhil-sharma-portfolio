@@ -127,7 +127,7 @@ export default function Home() {
             <span className="huge-type outline-text parallax-text" data-speed="2" style={{ paddingLeft: "100px" }}>
               SHARMA
             </span>
-            <div style={{ marginTop: "60px", minHeight: "60px" }}>
+            <div style={{ marginTop: "30px", minHeight: "60px" }}>
               <h1
                 style={{
                   fontSize: "2.5rem",
@@ -141,7 +141,7 @@ export default function Home() {
                 <span style={{ animation: "blink 1s infinite" }}>|</span>
               </h1>
             </div>
-            <div style={{ marginTop: "60px", display: "flex", gap: "30px" }}>
+            <div style={{ marginTop: "40px", display: "flex", gap: "30px" }}>
               <a
                 href="#work"
                 className="cta-button"
@@ -212,12 +212,12 @@ export default function Home() {
                 style={{
                   fontSize: "3rem",
                   fontFamily: "var(--syne)",
-                  marginBottom: "60px",
+                  marginBottom: "40px",
                 }}
               >
                 TECHNICAL EXPERTISE
               </h2>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "60px", marginBottom: "80px" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "40px", marginBottom: "50px" }}>
                 <div>
                   <h3
                     style={{
@@ -279,7 +279,7 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "60px" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "40px" }}>
                 <div>
                   <h3
                     style={{
@@ -422,21 +422,21 @@ export default function Home() {
               style={{
                 fontSize: "3rem",
                 fontFamily: "var(--syne)",
-                marginBottom: "80px",
+                marginBottom: "50px",
               }}
             >
               EDUCATION &amp; CERTIFICATIONS
             </h2>
 
-            <div style={{ display: "grid", gap: "60px" }}>
+            <div style={{ display: "grid", gap: "40px" }}>
               {/* MCA */}
               <div
                 style={{
-                  paddingBottom: "60px",
+                  paddingBottom: "40px",
                   borderBottom: "1px solid #333",
                   display: "grid",
                   gridTemplateColumns: "200px 1fr",
-                  gap: "60px",
+                  gap: "40px",
                 }}
               >
                 <div>
@@ -456,11 +456,11 @@ export default function Home() {
               {/* BCA */}
               <div
                 style={{
-                  paddingBottom: "60px",
+                  paddingBottom: "40px",
                   borderBottom: "1px solid #333",
                   display: "grid",
                   gridTemplateColumns: "200px 1fr",
-                  gap: "60px",
+                  gap: "40px",
                 }}
               >
                 <div>
@@ -482,7 +482,7 @@ export default function Home() {
                 style={{
                   display: "grid",
                   gridTemplateColumns: "200px 1fr",
-                  gap: "60px",
+                  gap: "40px",
                 }}
               >
                 <div>
