@@ -1,8 +1,24 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 
 export default function Home() {
+  const [displayText, setDisplayText] = useState("")
+  const fullText = "Full Stack Developer | MCA Student"
+
+  useEffect(() => {
+    let index = 0
+    const interval = setInterval(() => {
+      if (index <= fullText.length) {
+        setDisplayText(fullText.slice(0, index))
+        index++
+      } else {
+        clearInterval(interval)
+      }
+    }, 50)
+    return () => clearInterval(interval)
+  }, [])
+
   useEffect(() => {
     // Mouse Blob Follower
     const blob = document.getElementById("cursor-blob")
@@ -84,13 +100,16 @@ export default function Home() {
       <div className="blob" id="cursor-blob"></div>
 
       <nav>
-        <div className="logo">VISCERA ©26</div>
+        <div className="logo">NIKHIL SHARMA</div>
         <ul className="nav-links">
           <li>
-            <a href="#work">Work</a>
+            <a href="#skills">Skills</a>
           </li>
           <li>
-            <a href="#about">Studio</a>
+            <a href="#work">Projects</a>
+          </li>
+          <li>
+            <a href="#education">Education</a>
           </li>
           <li>
             <a href="#contact">Contact</a>
@@ -101,45 +120,78 @@ export default function Home() {
       <main>
         {/* HERO SECTION */}
         <section id="hero">
-          <img
-            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=1200"
-            alt="Editorial"
-            className="hero-img"
-            id="hero-img"
-          />
           <div className="hero-title-container container">
             <span className="huge-type parallax-text" data-speed="-2">
-              VISION
+              NIKHIL
             </span>
-            <span className="huge-type outline-text parallax-text" data-speed="2" style={{ paddingLeft: "200px" }}>
-              SYSTEMS
+            <span className="huge-type outline-text parallax-text" data-speed="2" style={{ paddingLeft: "100px" }}>
+              SHARMA
             </span>
-          </div>
-        </section>
-
-        {/* INTRO */}
-        <section id="about">
-          <div className="container">
-            <div style={{ maxWidth: "800px" }}>
-              <h2
+            <div style={{ marginTop: "60px", minHeight: "60px" }}>
+              <h1
                 style={{
-                  fontSize: "3rem",
-                  fontFamily: "var(--syne)",
-                  marginBottom: "40px",
-                }}
-              >
-                WE BUILD DIGITAL ARTIFACTS THAT SHATTER THE NOISE.
-              </h2>
-              <p
-                style={{
-                  fontSize: "1.5rem",
+                  fontSize: "2.5rem",
+                  fontFamily: "var(--inter)",
                   fontWeight: 300,
-                  color: "#888",
+                  color: "var(--accent)",
+                  letterSpacing: "0.05em",
                 }}
               >
-                Visceral aesthetic. Technical precision. We operate at the intersection of high-fashion editorial and
-                brutalist digital architecture.
-              </p>
+                {displayText}
+                <span style={{ animation: "blink 1s infinite" }}>|</span>
+              </h1>
+            </div>
+            <div style={{ marginTop: "60px", display: "flex", gap: "30px" }}>
+              <a
+                href="#work"
+                className="cta-button"
+                style={{
+                  padding: "15px 40px",
+                  border: "2px solid var(--accent)",
+                  color: "var(--accent)",
+                  textDecoration: "none",
+                  fontFamily: "var(--syne)",
+                  fontSize: "0.9rem",
+                  textTransform: "uppercase",
+                  letterSpacing: "0.05em",
+                  transition: "all 0.3s ease",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = "var(--accent)"
+                  e.currentTarget.style.color = "var(--bg)"
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = "transparent"
+                  e.currentTarget.style.color = "var(--accent)"
+                }}
+              >
+                View Work
+              </a>
+              <a
+                href="/resume.pdf"
+                className="cta-button secondary"
+                style={{
+                  padding: "15px 40px",
+                  border: "2px solid #555",
+                  color: "#888",
+                  textDecoration: "none",
+                  fontFamily: "var(--syne)",
+                  fontSize: "0.9rem",
+                  textTransform: "uppercase",
+                  letterSpacing: "0.05em",
+                  transition: "all 0.3s ease",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.borderColor = "#fff"
+                  e.currentTarget.style.color = "#fff"
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.borderColor = "#555"
+                  e.currentTarget.style.color = "#888"
+                }}
+              >
+                Download CV
+              </a>
             </div>
           </div>
         </section>
@@ -147,36 +199,183 @@ export default function Home() {
         {/* MARQUEE */}
         <div className="scrolling-marquee">
           <div className="marquee-inner">
-            <span className="huge-type outline-text">NEW ERA — NEW ORDER — VISCERA — BEYOND FORM — </span>
-            <span className="huge-type outline-text">NEW ERA — NEW ORDER — VISCERA — BEYOND FORM — </span>
+            <span className="huge-type outline-text">MERN STACK — MODERN WEB — FULL STACK — DEVELOPER — </span>
+            <span className="huge-type outline-text">MERN STACK — MODERN WEB — FULL STACK — DEVELOPER — </span>
           </div>
         </div>
 
+        {/* SKILLS SECTION */}
+        <section id="skills">
+          <div className="container">
+            <div style={{ maxWidth: "900px" }}>
+              <h2
+                style={{
+                  fontSize: "3rem",
+                  fontFamily: "var(--syne)",
+                  marginBottom: "60px",
+                }}
+              >
+                TECHNICAL EXPERTISE
+              </h2>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "60px", marginBottom: "80px" }}>
+                <div>
+                  <h3
+                    style={{
+                      fontSize: "1.2rem",
+                      fontFamily: "var(--syne)",
+                      color: "var(--accent)",
+                      marginBottom: "20px",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.1em",
+                    }}
+                  >
+                    Frontend
+                  </h3>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "15px" }}>
+                    {["React", "Next.js", "TypeScript", "Tailwind CSS", "Redux", "Framer Motion"].map((skill) => (
+                      <div
+                        key={skill}
+                        style={{
+                          padding: "10px 20px",
+                          border: "1px solid #333",
+                          borderRadius: "4px",
+                          fontSize: "0.9rem",
+                          fontFamily: "var(--inter)",
+                        }}
+                      >
+                        {skill}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <h3
+                    style={{
+                      fontSize: "1.2rem",
+                      fontFamily: "var(--syne)",
+                      color: "var(--accent)",
+                      marginBottom: "20px",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.1em",
+                    }}
+                  >
+                    Backend
+                  </h3>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "15px" }}>
+                    {["Node.js", "Express.js", "MongoDB", "PostgreSQL", "REST APIs", "JWT Auth"].map((skill) => (
+                      <div
+                        key={skill}
+                        style={{
+                          padding: "10px 20px",
+                          border: "1px solid #333",
+                          borderRadius: "4px",
+                          fontSize: "0.9rem",
+                          fontFamily: "var(--inter)",
+                        }}
+                      >
+                        {skill}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "60px" }}>
+                <div>
+                  <h3
+                    style={{
+                      fontSize: "1.2rem",
+                      fontFamily: "var(--syne)",
+                      color: "var(--accent)",
+                      marginBottom: "20px",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.1em",
+                    }}
+                  >
+                    Tools &amp; Platforms
+                  </h3>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "15px" }}>
+                    {["Git", "Vercel", "Docker", "Firebase", "AWS", "VS Code"].map((skill) => (
+                      <div
+                        key={skill}
+                        style={{
+                          padding: "10px 20px",
+                          border: "1px solid #333",
+                          borderRadius: "4px",
+                          fontSize: "0.9rem",
+                          fontFamily: "var(--inter)",
+                        }}
+                      >
+                        {skill}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <h3
+                    style={{
+                      fontSize: "1.2rem",
+                      fontFamily: "var(--syne)",
+                      color: "var(--accent)",
+                      marginBottom: "20px",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.1em",
+                    }}
+                  >
+                    Languages
+                  </h3>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "15px" }}>
+                    {["JavaScript", "Python", "HTML/CSS", "SQL", "C++", "Java"].map((skill) => (
+                      <div
+                        key={skill}
+                        style={{
+                          padding: "10px 20px",
+                          border: "1px solid #333",
+                          borderRadius: "4px",
+                          fontSize: "0.9rem",
+                          fontFamily: "var(--inter)",
+                        }}
+                      >
+                        {skill}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* WORK SECTION */}
         <section id="work" className="container">
-          <div className="sticky-type">ARCHIVE</div>
+          <div className="sticky-type">PORTFOLIO</div>
 
           {/* Project 1 */}
           <div className="project-row">
             <div className="project-info">
-              <span style={{ fontFamily: "var(--syne)", color: "var(--accent)" }}>001 / FASHION</span>
-              <h3 className="huge-type" style={{ fontSize: "6rem", margin: "20px 0" }}>
-                NOIR
+              <span style={{ fontFamily: "var(--syne)", color: "var(--accent)" }}>001 / E-COMMERCE</span>
+              <h3 className="huge-type" style={{ fontSize: "5rem", margin: "20px 0" }}>
+                ROYALRENTALS
               </h3>
               <p>
-                A deep-dive into monochromatic textures and high-contrast digital layouts for a Parisian couture house.
+                A comprehensive e-commerce platform for luxury car rentals. Built with React, Node.js, and MongoDB. Features include real-time booking, payment integration, and an intuitive user dashboard.
               </p>
               <div className="divider"></div>
-              <p>YEAR: 2024</p>
+              <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "20px" }}>
+                <span style={{ fontSize: "0.9rem", color: "#888" }}>React</span>
+                <span style={{ fontSize: "0.9rem", color: "#888" }}>Node.js</span>
+                <span style={{ fontSize: "0.9rem", color: "#888" }}>MongoDB</span>
+                <span style={{ fontSize: "0.9rem", color: "#888" }}>Stripe API</span>
+              </div>
+              <p style={{ color: "#666", fontSize: "0.9rem" }}>YEAR: 2024</p>
             </div>
             <div className="project-media">
               <img
-                src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&q=80&w=1000"
-                alt="Noir Project"
+                src="https://images.unsplash.com/photo-1552820728-8ac41f1ce891?auto=format&fit=crop&q=80&w=1000"
+                alt="RoyalRentals Project"
                 className="project-image"
               />
-              <div className="floating-label huge-type outline-text" style={{ fontSize: "8rem" }}>
-                SHADOW
+              <div className="floating-label huge-type outline-text" style={{ fontSize: "6rem" }}>
+                DRIVE
               </div>
             </div>
           </div>
@@ -184,78 +383,121 @@ export default function Home() {
           {/* Project 2 */}
           <div className="project-row" style={{ flexDirection: "row-reverse" }}>
             <div className="project-info">
-              <span style={{ fontFamily: "var(--syne)", color: "var(--accent)" }}>002 / ARCHITECTURE</span>
-              <h3 className="huge-type" style={{ fontSize: "6rem", margin: "20px 0" }}>
-                BRUTE
+              <span style={{ fontFamily: "var(--syne)", color: "var(--accent)" }}>002 / FURNITURE</span>
+              <h3 className="huge-type" style={{ fontSize: "5rem", margin: "20px 0" }}>
+                WOODCRAFTED
               </h3>
               <p>
-                Conceptual web experience for a structural engineering firm focused on monolithic concrete structures.
+                A sophisticated furniture e-commerce platform showcasing handcrafted wooden pieces. Full-stack implementation with product catalog, advanced filtering, wishlist, and seamless checkout experience.
               </p>
               <div className="divider"></div>
-              <p>YEAR: 2023</p>
+              <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginBottom: "20px" }}>
+                <span style={{ fontSize: "0.9rem", color: "#888" }}>Next.js</span>
+                <span style={{ fontSize: "0.9rem", color: "#888" }}>TypeScript</span>
+                <span style={{ fontSize: "0.9rem", color: "#888" }}>PostgreSQL</span>
+                <span style={{ fontSize: "0.9rem", color: "#888" }}>Tailwind CSS</span>
+              </div>
+              <p style={{ color: "#666", fontSize: "0.9rem" }}>YEAR: 2024</p>
             </div>
             <div className="project-media">
               <img
-                src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1000"
-                alt="Brute Project"
+                src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=1000"
+                alt="Woodcrafted Project"
                 className="project-image"
               />
               <div
                 className="floating-label huge-type outline-text"
-                style={{ fontSize: "8rem", right: "auto", left: "-100px" }}
+                style={{ fontSize: "6rem", right: "auto", left: "-100px" }}
               >
-                CONCRETE
+                CRAFT
               </div>
             </div>
           </div>
         </section>
 
-        {/* OVERLAPPING COMPOSITION SECTION */}
-        <section>
-          <div className="container composition">
-            <div className="comp-item-1">
-              <img
-                src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&q=80&w=600"
-                className="comp-image"
-                alt="Layer 1"
-              />
-            </div>
-            <div className="comp-item-2">
-              <img
-                src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&q=80&w=800"
-                className="comp-image"
-                alt="Layer 2"
-              />
-            </div>
-            <div className="comp-item-3">
-              <div
-                style={{
-                  background: "var(--accent)",
-                  padding: "40px",
-                  color: "white",
-                }}
-              >
-                <h4 style={{ fontFamily: "var(--syne)", fontSize: "2rem" }}>LAYERED DEPTH</h4>
-                <p style={{ marginTop: "20px" }}>
-                  We believe in depth—both in meaning and in visual manifestation. Overlapping elements create a
-                  zine-like chaos that is meticulously organized.
-                </p>
-              </div>
-            </div>
-            <div
+        {/* EDUCATION SECTION */}
+        <section id="education">
+          <div className="container">
+            <h2
               style={{
-                position: "absolute",
-                bottom: 0,
-                right: 0,
-                width: "400px",
-                zIndex: 10,
+                fontSize: "3rem",
+                fontFamily: "var(--syne)",
+                marginBottom: "80px",
               }}
             >
-              <img
-                src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&q=80&w=500"
-                className="comp-image"
-                alt="Layer 3"
-              />
+              EDUCATION &amp; CERTIFICATIONS
+            </h2>
+
+            <div style={{ display: "grid", gap: "60px" }}>
+              {/* MCA */}
+              <div
+                style={{
+                  paddingBottom: "60px",
+                  borderBottom: "1px solid #333",
+                  display: "grid",
+                  gridTemplateColumns: "200px 1fr",
+                  gap: "60px",
+                }}
+              >
+                <div>
+                  <p style={{ color: "var(--accent)", fontFamily: "var(--syne)", fontSize: "0.9rem" }}>2023 — 2025</p>
+                </div>
+                <div>
+                  <h3 style={{ fontSize: "1.8rem", fontFamily: "var(--syne)", marginBottom: "10px" }}>
+                    Master of Computer Applications
+                  </h3>
+                  <p style={{ color: "#888", marginBottom: "20px" }}>IMS Engineering College, Ghaziabad</p>
+                  <p style={{ color: "#666", fontSize: "0.95rem", lineHeight: 1.6 }}>
+                    Specialized in Full Stack Development with focus on modern web technologies and software engineering principles.
+                  </p>
+                </div>
+              </div>
+
+              {/* BCA */}
+              <div
+                style={{
+                  paddingBottom: "60px",
+                  borderBottom: "1px solid #333",
+                  display: "grid",
+                  gridTemplateColumns: "200px 1fr",
+                  gap: "60px",
+                }}
+              >
+                <div>
+                  <p style={{ color: "var(--accent)", fontFamily: "var(--syne)", fontSize: "0.9rem" }}>2020 — 2023</p>
+                </div>
+                <div>
+                  <h3 style={{ fontSize: "1.8rem", fontFamily: "var(--syne)", marginBottom: "10px" }}>
+                    Bachelor of Computer Applications
+                  </h3>
+                  <p style={{ color: "#888", marginBottom: "20px" }}>IMS Engineering College, Ghaziabad</p>
+                  <p style={{ color: "#666", fontSize: "0.95rem", lineHeight: 1.6 }}>
+                    Foundational knowledge in programming, database management, and software development fundamentals.
+                  </p>
+                </div>
+              </div>
+
+              {/* Certification */}
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "200px 1fr",
+                  gap: "60px",
+                }}
+              >
+                <div>
+                  <p style={{ color: "var(--accent)", fontFamily: "var(--syne)", fontSize: "0.9rem" }}>2023</p>
+                </div>
+                <div>
+                  <h3 style={{ fontSize: "1.8rem", fontFamily: "var(--syne)", marginBottom: "10px" }}>
+                    MERN Stack Certification
+                  </h3>
+                  <p style={{ color: "#888", marginBottom: "20px" }}>Professional Development Course</p>
+                  <p style={{ color: "#666", fontSize: "0.95rem", lineHeight: 1.6 }}>
+                    Intensive hands-on training in MongoDB, Express.js, React, and Node.js with real-world project implementations.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -264,7 +506,7 @@ export default function Home() {
         <footer id="contact">
           <div className="container">
             <div className="footer-cta">
-              <a href="mailto:hello@viscera.studio">LET&apos;S — WORK</a>
+              <a href="mailto:nikhil.sharma@example.com">LET&apos;S — CONNECT</a>
             </div>
             <div className="divider"></div>
             <div
@@ -275,19 +517,33 @@ export default function Home() {
                 fontSize: "0.8rem",
                 textTransform: "uppercase",
                 color: "#555",
+                flexWrap: "wrap",
+                gap: "30px",
               }}
             >
-              <div>© 2026 VISCERA STUDIO</div>
+              <div>© 2026 NIKHIL SHARMA</div>
               <div style={{ display: "flex", gap: "30px" }}>
-                <span>INSTAGRAM</span>
-                <span>TWITTER/X</span>
-                <span>BEHANCE</span>
+                <a href="https://github.com" style={{ color: "inherit", textDecoration: "none" }}>
+                  GITHUB
+                </a>
+                <a href="https://linkedin.com" style={{ color: "inherit", textDecoration: "none" }}>
+                  LINKEDIN
+                </a>
+                <a href="https://twitter.com" style={{ color: "inherit", textDecoration: "none" }}>
+                  TWITTER
+                </a>
               </div>
-              <div>LOCATED IN BERLIN // TOKYO</div>
             </div>
           </div>
         </footer>
       </main>
+
+      <style>{`
+        @keyframes blink {
+          0%, 50% { opacity: 1; }
+          51%, 100% { opacity: 0; }
+        }
+      `}</style>
     </>
   )
 }

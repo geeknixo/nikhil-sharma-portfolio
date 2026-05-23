@@ -8,8 +8,8 @@ const syne = Syne({ subsets: ["latin"], variable: "--font-syne" })
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" })
 
 export const metadata: Metadata = {
-  title: "VISCERA STUDIO",
-  description: "Digital artifacts that shatter the noise",
+  title: "Nikhil Sharma | Full Stack Developer",
+  description: "Full Stack Developer & MCA Student. Specialized in MERN Stack, crafting modern web experiences with React, Node.js, and MongoDB.",
   generator: "v0.app",
   icons: {
     icon: [
